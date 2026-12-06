@@ -16,11 +16,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1B3D'/%3E%3Cpath d='M24 16l16 16-16 16' fill='none' stroke='%23EF94CA' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Jost:wght@400;500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="icono-180.png">
+<script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("visto"))d.classList.add("visto");else sessionStorage.setItem("visto","1")}catch(e){}})(document.documentElement)</script>
 <style>
+@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/bodoni-moda-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jost-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/jost-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/montserrat-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/montserrat-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{
   --crema:#EFEBE2; --crema-2:#E6E0D3; --ciruela:#2A1B3D; --violeta:#4E2780;
   --magenta:#AB1D79; --lila:#D0C3F1; --rosa:#EF94CA; --blanco:#FBF9F4;
@@ -64,13 +69,19 @@ p{margin:0 0 1em}
 .cabecera .boton{min-height:44px;padding:.5rem 1.1rem;font-size:.92rem}
 
 /* Portada */
-.portada{padding:2.2rem 0 0;position:relative;overflow:hidden}
+.portada{padding:1.4rem 0 0;position:relative;overflow:hidden}
 .portada .contenedor{display:grid;gap:1.5rem;align-items:end}
 .etiqueta{display:inline-flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.95rem;font-weight:500;letter-spacing:.02em;margin-bottom:1.1rem}
 .etiqueta span+span::before{content:"·";margin-right:.7rem;color:var(--magenta)}
-.portada h1{font-size:clamp(2.5rem,10.5vw,5rem)}
-.bajada{font-size:clamp(1.15rem,3.6vw,1.4rem);max-width:32ch;margin:1.3rem 0 1.7rem;line-height:1.45}
+.portada h1{font-size:clamp(2.2rem,9.6vw,5rem)}
+.bajada{font-size:clamp(1.1rem,3.6vw,1.4rem);max-width:32ch;margin:1rem 0 1.3rem;line-height:1.45}
 .acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.rostro{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.cara{width:72px;height:72px;border-radius:50%;flex:none;background:var(--lila) url(img/martina.webp) 64% 16%/265% auto no-repeat;box-shadow:0 0 0 3px var(--blanco),0 8px 18px -8px rgba(42,27,61,.6)}
+.rostro .etiqueta{margin:0;display:grid;gap:0;font-size:.92rem;line-height:1.35}
+.rostro .etiqueta span+span::before{content:none}
+.rostro .etiqueta span:first-child{font-family:var(--titulo);font-weight:800;font-size:1rem;letter-spacing:-.01em}
+.solo-pc{display:none}
 .retrato{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:900/730;margin-top:.5rem}
 .retrato::before{content:"";position:absolute;inset:6% 12% 0 12%;background:var(--lila);border-radius:999px 999px 0 0}
 .retrato::after{content:"›";position:absolute;right:-2%;top:8%;font-family:var(--titulo);font-weight:800;font-size:clamp(4rem,16vw,7rem);line-height:1;color:var(--magenta)}
@@ -141,7 +152,8 @@ h2{font-size:clamp(2rem,7vw,3.3rem)}
 .cierre .acciones{justify-content:center}
 .cierre .marca{color:var(--ciruela)}
 .pieweb{background:var(--ciruela);color:var(--crema);padding:1.6rem 0 2.2rem;font-size:.95rem;border-top:1px solid rgba(239,235,226,.18)}
-.pieweb .contenedor{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+.pieweb a{min-height:44px;display:inline-flex;align-items:center}
+.pieweb .contenedor{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
 .aviso{background:var(--rosa);color:var(--ciruela);text-align:center;font-size:.9rem;padding:.45rem 1rem;font-weight:500}
 
 
@@ -154,10 +166,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 /* Entrada con rebote: dura poco y se va sola aunque falle el script */
 #carga{display:none}
-.js #carga{position:fixed;inset:0;z-index:90;background:var(--crema);display:grid;place-items:center;animation:chau .45s 1.9s forwards}
-.js #carga.fuera{animation:chau .45s forwards}
+.js #carga{position:fixed;inset:0;z-index:90;background:var(--crema);display:grid;place-items:center;animation:chau .35s 1.3s forwards}
+.js.visto #carga{display:none}
+.js #carga.fuera{animation:chau .35s forwards}
 #carga p{margin:0;font-family:var(--titulo);font-weight:800;font-size:clamp(1.5rem,7vw,2.4rem);letter-spacing:-.03em;display:flex;align-items:flex-end}
-#carga span{display:inline-block;animation:salto .62s cubic-bezier(.3,.6,.4,1) both;animation-delay:calc(var(--i)*45ms)}
+#carga span{display:inline-block;animation:salto .5s cubic-bezier(.3,.6,.4,1) both;animation-delay:calc(var(--i)*26ms)}
 #carga span.fl{color:var(--magenta);margin-right:.25em;font-size:1.3em;line-height:.8}
 #carga span.esp{width:.3em}
 @keyframes salto{0%{transform:translateY(-70px);opacity:0}45%{transform:translateY(0);opacity:1}62%{transform:translateY(-16px) scaleY(1.04)}80%{transform:translateY(0) scaleY(.94)}100%{transform:none}}
@@ -166,7 +179,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 /* Fondo vivo: manchas de color que derivan solas y siguen al cursor o al dedo */
 .vivo{position:relative;isolation:isolate}
 .fondo{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.fondo i,.fondo b{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.fondo i,.fondo b{position:absolute;border-radius:50%;filter:blur(64px)}
+@media (max-width:759px){.fondo i,.fondo b{filter:blur(44px)}.fondo i:nth-child(3){display:none}}
 .fondo i:nth-child(1){width:46vmax;height:46vmax;right:-10vmax;top:-14vmax;background:var(--rosa);opacity:.5;animation:deriva1 17s ease-in-out infinite alternate}
 .fondo i:nth-child(2){width:42vmax;height:42vmax;left:-16vmax;top:38%;background:var(--lila);opacity:.85;animation:deriva2 21s ease-in-out infinite alternate}
 .fondo i:nth-child(3){width:24vmax;height:24vmax;left:34%;bottom:-10vmax;background:var(--magenta);opacity:.16;animation:deriva3 25s ease-in-out infinite alternate}
@@ -191,8 +205,10 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.3));
   box-shadow:inset 0 0 0 1.5px var(--ciruela),inset 0 2px 0 rgba(255,255,255,.9),0 10px 20px -10px rgba(42,27,61,.5);
   transition:transform .18s cubic-bezier(.3,.7,.3,1),filter .18s,box-shadow .18s}
-.boton::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-190%) skewX(-22deg);animation:brillo 5.2s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
-.boton.linea::after{animation-delay:1.7s;background:linear-gradient(100deg,transparent,rgba(239,148,202,.6),transparent)}
+.boton::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-190%) skewX(-22deg);animation:brillo 5.2s cubic-bezier(.4,0,.2,1) 2;pointer-events:none}
+.boton.linea::after{animation:none;background:linear-gradient(100deg,transparent,rgba(239,148,202,.6),transparent)}
+.boton:hover::after{animation:brillo2 .9s cubic-bezier(.4,0,.2,1) 1}
+@keyframes brillo2{from{transform:translateX(-190%) skewX(-22deg)}to{transform:translateX(360%) skewX(-22deg)}}
 @keyframes brillo{0%,64%{transform:translateX(-190%) skewX(-22deg)}100%{transform:translateX(360%) skewX(-22deg)}}
 .boton.lleno{color:#fff;text-shadow:0 1px 0 rgba(60,0,40,.35);
   background:linear-gradient(180deg,#C9358F 0%,#AB1D79 48%,#7D1258 100%);
@@ -216,13 +232,15 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .franja.corre .contenedor{width:100%}
 .franja.corre ul{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:0 2.2rem;animation:cinta 34s linear infinite}
 .franja.corre li{white-space:nowrap}
+.franja.corre:hover ul,.franja.pausa ul{animation-play-state:paused}
+.vivo.duerme .fondo i{animation-play-state:paused}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
 /* Pestañas, paneles y tarjetas con respuesta al toque */
 .pestana{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 18px -12px rgba(42,27,61,.5)}
 .pestana:active{transform:translateY(1px) scale(.985)}
 .pestana[aria-selected="true"]{background:linear-gradient(180deg,#3A2752,var(--ciruela));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 24px -12px rgba(42,27,61,.75)}
-.pestana[aria-selected="true"] b::after{content:" ›";color:var(--rosa)}
+
 .panel{box-shadow:0 24px 50px -34px rgba(42,27,61,.55)}
 .panel.cambia{animation:entra .45s cubic-bezier(.2,.7,.2,1) both}
 .pasos li{transition:transform .25s cubic-bezier(.3,.7,.3,1),box-shadow .25s;box-shadow:0 12px 26px -20px rgba(42,27,61,.6)}
@@ -241,6 +259,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 @media (max-width:350px){.pestanas{grid-template-columns:1fr}.pestana{min-height:60px}}
 @media (min-width:760px){
+  .pestana[aria-selected="true"] b::after{content:" ›";color:var(--rosa)}
+  .solo-movil{display:none}
+  .solo-pc{display:inline-flex}
   .menu{display:flex}
   .portada{padding-top:3.5rem}
   .portada .contenedor{grid-template-columns:1.15fr .85fr;gap:2rem}
@@ -261,6 +282,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .js .marca{background-size:100% 100%}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martina Safarsi","jobTitle":"Psicóloga","description":"Psicología para la vida, el trabajo y el deporte. M.P. 4623.","knowsAbout":["Psicoterapia","Psicología del deporte","Orientación vocacional","Recursos Humanos"],"address":{"@type":"PostalAddress","addressRegion":"Tucumán","addressCountry":"AR"},"sameAs":["https://www.instagram.com/psicomsafarsi/"]}</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
@@ -287,12 +309,16 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   <div class="fondo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
   <div class="contenedor">
     <div style="padding-bottom:clamp(1rem,5vw,4.5rem)">
-      <p class="etiqueta"><span>Psicóloga</span><span>M.P. 4623</span><span>Tucumán y online</span></p>
+      <div class="rostro solo-movil">
+        <span class="cara" role="img" aria-label="Martina Safarsi"></span>
+        <p class="etiqueta"><span>Martina Safarsi</span><span>Psicóloga · M.P. 4623</span><span>Tucumán y online</span></p>
+      </div>
+      <p class="etiqueta solo-pc"><span>Psicóloga</span><span>M.P. 4623</span><span>Tucumán y online</span></p>
       <h1>Psicología para la <span class="marca">vida</span>, el <span class="marca lila">trabajo</span> y el <span class="acento">deporte</span>.</h1>
       <p class="bajada">Lo que te pasa en cualquier ámbito de tu vida merece ser escuchado.</p>
       <div class="acciones">
         <a class="boton lleno" href="#contacto">Pedí tu turno <span class="fl" aria-hidden="true">›</span></a>
-        <a class="boton linea" href="#puertas" data-puerta="empresas">Soy una empresa o un club</a>
+        <a class="boton linea" href="#empresas">Soy una empresa o un club</a>
       </div>
     </div>
     <div class="retrato">
@@ -466,6 +492,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 </section>
 <footer class="pieweb">
   <div class="contenedor"><span>Martina Safarsi · Psicóloga · M.P. 4623</span><span>Tucumán, Argentina · Presencial y online</span></div>
+  <div class="contenedor" style="margin-top:.6rem;opacity:.85"><span><a href="https://www.instagram.com/psicomsafarsi/" target="_blank" rel="noopener">Instagram @psicomsafarsi</a></span><span>Este sitio no usa cookies ni guarda datos tuyos · © 2026</span></div>
 </footer>
 
 <script>
@@ -497,11 +524,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
   // Entrada: letras que caen y rebotan
   const carga = document.getElementById('carga');
-  if (carga && !quieto) {
+  if (carga && !quieto && !raiz.classList.contains('visto')) {
     const p = carga.querySelector('p');
     let i = 0;
     p.innerHTML = '<span class="fl" style="--i:0">›</span>' + [...'Martina Safarsi'].map(l => l === ' ' ? '<span class="esp"></span>' : `<span style="--i:${++i}">${l}</span>`).join('');
-    setTimeout(() => carga.classList.add('fuera'), 1250);
+    setTimeout(() => carga.classList.add('fuera'), 820);
   }
 
   // Resaltador: se pinta cuando el título entra en pantalla
@@ -547,6 +574,35 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     sec.addEventListener('pointerdown', mueve, { passive: true });
     sec.addEventListener('pointerleave', () => { sec.classList.remove('toca'); px = 0; py = 0; if (!corre) { corre = true; requestAnimationFrame(paso); } });
   });
+})();
+</script>
+
+<script>
+(() => {
+  // Enlace directo: #personas, #deporte y #empresas abren su pestaña
+  const puertas = ['personas', 'deporte', 'empresas'];
+  const abre = (mover) => {
+    const h = location.hash.slice(1);
+    if (!puertas.includes(h)) return;
+    document.getElementById('t-' + h).click();
+    if (mover) document.getElementById('puertas').scrollIntoView();
+  };
+  addEventListener('hashchange', () => abre(true));
+  abre(true);
+  document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    try { history.replaceState(null, '', '#' + t.id.slice(2)); } catch (err) {}
+  }));
+
+  // La cinta se frena al tocarla
+  const franja = document.querySelector('.franja');
+  if (franja) franja.addEventListener('click', () => franja.classList.toggle('pausa'));
+
+  // Las manchas del fondo descansan cuando su sección no está en pantalla
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('duerme', !e.isIntersecting)));
+    document.querySelectorAll('.vivo').forEach(v => io.observe(v));
+  }
 })();
 </script>
 </body>
